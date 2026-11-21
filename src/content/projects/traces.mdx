@@ -1,0 +1,71 @@
+---
+title: "Traces"
+summary: "A private map of where I've been. My phone sends its location to a Raspberry Pi at home, and Traces turns the points into stops, trips and places."
+order: 5
+kind: "Open source"
+stack: ["Python", "MapLibre GL", "Docker", "OwnTracks"]
+url: "https://github.com/nestoririondo/traces"
+cover: "../../assets/projects/traces.jpg"
+coverAlt: "Traces in dark mode: a day trip by train along the coast from Lisbon to the beach at Cascais, with the day's stats and calendar in a side panel"
+---
+
+import { Image } from "astro:assets";
+import playback from "../../assets/projects/traces/playback-dark.jpg";
+import month from "../../assets/projects/traces/month-light.jpg";
+import phone from "../../assets/projects/traces/phone-light.jpg";
+
+The [OwnTracks](https://owntracks.org) app on my phone sends its position to a Raspberry Pi at home. On its own that is a long list of coordinates. Traces turns the list into the story of a day: where I stopped, for how long, and how I got from one place to the next. Nothing leaves the Pi except the coordinates of a new stop, sent once to OpenStreetMap to find its name.
+
+The screenshots show the demo that comes with the code: a made-up week of someone called Alex in Lisbon. Anyone with Docker can run it with one command.
+
+## TODO: Why I built it
+
+## What it does
+
+A day is a list of stops and the trips between them. Each trip is split into legs, and each leg gets a mode: walk, bike, bus or tram, metro, train or car. Places that come up again and again are grouped, and named in order of trust: the name I gave it, then Home and Work worked out from when I'm there, then OpenStreetMap, then "Place 7". When Traces gets something wrong, I rename the place or correct the trip on the map, and it keeps my version.
+
+<figure class="screenshot">
+  <Image src={playback} alt="An evening in Traces: bike home from work, bus to a friend's place, and a taxi back that was corrected by hand from bus to car" widths={[720, 1300]} sizes="(min-width: 60rem) 46rem, 100vw" />
+  <figcaption>Playback of a day. The taxi home was detected as a bus; one click changed it to car, and the check mark shows it was corrected.</figcaption>
+</figure>
+
+There is a week view, a month view that shows where the time went, and a timeline that replays the day. Every day, week and place also becomes a Markdown note with links between them, which Obsidian reads as they are.
+
+## How it knows I took the metro
+
+There is no machine learning in it. The phone gives a few signals, and each one answers a narrow question.
+
+- **Motion activity.** iOS reports whether it thinks you are walking, cycling or in a vehicle. That is the best hint, so it is checked first.
+- **Speed.** Speed alone cannot tell a bike from a bus in traffic, so it is only the fallback.
+- **Lost GPS.** Underground the phone falls back to rough positions from cell towers. A vehicle leg full of those is the metro.
+- **Air pressure.** Going down the stairs into a station changes the air pressure the phone measures, by about five metres’ worth within three minutes. Buses stay at street level.
+
+## A stop is not a silence
+
+OwnTracks saves battery by going quiet while you don't move. So a long silence can mean two things: I stayed where I was, or the phone stopped sending. Traces looks at where the silence ends. If the next point is close to where it began, I stayed. If it is far away, it is a gap in the data, and it is not counted as a very slow walk.
+
+Stops are also found on the continuous stream of points, before the timeline is cut into days. A night at home is one stop from evening to morning, not two half-stops either side of midnight.
+
+<figure class="screenshot">
+  <Image src={month} alt="Month view in light mode: a heatmap over Lisbon showing where the month was spent, with stats per transport mode and a list of named places" widths={[720, 1300]} sizes="(min-width: 60rem) 46rem, 100vw" />
+  <figcaption>The month: where the time went, kilometres per transport mode, and the places found automatically.</figcaption>
+</figure>
+
+## Small on purpose
+
+It runs on a Raspberry Pi 3 next to other things, so it has to be light. The analysis is plain Python with only the standard library. The map is a single HTML file with no build step. The three Docker containers use stock images, so there is nothing to build and nothing to keep up to date except the code itself. All personal data sits in one folder, which is the only thing that needs a backup.
+
+<figure class="screenshot narrow">
+  <Image src={phone} alt="Traces on a phone in light mode: the train day on the map, with the day's stats in a sheet at the bottom" widths={[320, 640]} sizes="16rem" />
+  <figcaption>On the phone it installs as an app.</figcaption>
+</figure>
+
+## Try it
+
+```sh
+git clone https://github.com/nestoririondo/traces.git
+cd traces
+./demo/run.sh
+```
+
+Then open http://127.0.0.1:8085. Setting it up for real, with your own phone, is described in the [README](https://github.com/nestoririondo/traces#set-it-up-for-yourself).
