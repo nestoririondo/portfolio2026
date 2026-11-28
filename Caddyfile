@@ -30,8 +30,15 @@
 	}
 	redir @oldlang / 301
 
+	# Nowboard's landing page (public/nowboard/) is a plain HTML site with
+	# relative links (privacy.html, assets/…), so it needs its trailing slash.
+	redir /nowboard /nowboard/ 301
+
 	# No trailing slashes: /writing/ → /writing
-	@slash path_regexp slash ^(.+)/$
+	@slash {
+		path_regexp slash ^(.+)/$
+		not path /nowboard/
+	}
 	redir @slash {re.slash.1} 301
 
 	# /writing → writing.html
