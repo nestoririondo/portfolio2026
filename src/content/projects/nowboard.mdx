@@ -4,7 +4,7 @@ summary: "A calm task board for iPhone, iPad and Mac that answers one question: 
 order: 6
 kind: "Own product"
 stack: ["Swift", "SwiftUI", "iCloud Drive", "WidgetKit"]
-url: "https://nestoririondo.com/nowboard/"
+url: "https://nowboard.nestoririondo.com/"
 cover: "../../assets/projects/nowboard.webp"
 coverAlt: "Nowboard on the Mac: a big date at the top, five tinted Today cards with one focused card in black, a suggested task, eight Backlog cards and a Done counter at the bottom"
 ---
@@ -15,7 +15,7 @@ import quick from "../../assets/projects/nowboard/quick.webp";
 
 Nowboard is a task board with one column: Today, Backlog, Done. There are no due dates, no times and no estimates. Today is a pile of cards I'll get to at some point, the Backlog is everything else, and Done counts what I finished today. Colour is the category, and nothing else on the board has colour.
 
-It is a native SwiftUI app for iPhone, iPad and Mac. The iPhone and iPad app is on its way to the App Store; the Mac app will be a free download.
+It is a native SwiftUI app for iPhone, iPad and Mac. The Mac app is a free download from [nowboard.nestoririondo.com](https://nowboard.nestoririondo.com/); the iPhone and iPad app is on its way to the App Store.
 
 ## TODO: Why I built it
 
@@ -35,7 +35,7 @@ created: 2026-11-22T09:40
 Notes go here.
 ```
 
-The folder is Nowboard's own, or the Tasks folder of an Obsidian vault. Any editor can change the files, and the app watches the folder and picks up the change. Fields it doesn't know are left untouched, so a script or an AI agent can add its own. An agent can also *suggest* a task: it shows up in the Backlog with Accept and Dismiss, and nothing lands on Today without me.
+The folder is Nowboard's own, or the Tasks folder of an Obsidian vault. Any editor can change the files, and the app watches the folder and picks up the change. Fields it doesn't know are left untouched, so a script or an AI agent can add its own. An agent can also *suggest* a task: it shows up in the Backlog with Add and Dismiss, and nothing lands on Today without me.
 
 Syncing between devices is iCloud Drive's job, not the app's. There is no server and no account, and the app collects no data.
 
