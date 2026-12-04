@@ -4,18 +4,18 @@ summary: "A calm task board for iPhone, iPad and Mac that answers one question: 
 order: 2
 kind: "Own product"
 stack: ["Swift", "SwiftUI", "iCloud Drive", "WidgetKit"]
-url: "https://nowboard.nestoririondo.com/"
-cover: "../../assets/projects/nowboard.webp"
-coverAlt: "Nowboard on the Mac: a big date at the top, five tinted Today cards with one focused card in black, a suggested task, eight Backlog cards and a Done counter at the bottom"
+url: "https://usenowboard.com/"
+cover: "../../assets/projects/nowboard.png"
+coverAlt: "Nowboard website hero with the headline “What are you doing today?” surrounded by tinted task cards and a preview of the Mac board"
 ---
 
 import { Image } from "astro:assets";
 import phone from "../../assets/projects/nowboard/phone.webp";
-import quick from "../../assets/projects/nowboard/quick.webp";
+import ipad from "../../assets/projects/nowboard/ipad.webp";
 
 Nowboard is a task board with one column: Today, Backlog, Done. There are no due dates, no times and no estimates. Today is a pile of cards I'll get to at some point, the Backlog is everything else, and Done counts what I finished today. Colour is the category, and nothing else on the board has colour.
 
-It is a native SwiftUI app for iPhone, iPad and Mac. The Mac app is a free download from [nowboard.nestoririondo.com](https://nowboard.nestoririondo.com/), and the iPhone and iPad app is live on the App Store.
+It is a native SwiftUI app for iPhone, iPad and Mac. The Mac app is a free download from [usenowboard.com](https://usenowboard.com/), and the iPhone and iPad app is live on the App Store.
 
 ## Why I built it
 
@@ -53,8 +53,8 @@ Most of the work went into what the board leaves out. No counters like "3 open",
 What is left should feel good to use. Focusing a card makes it grow into a black card with NOW on it and a timer. Finishing one draws the tick, strikes the title through and drops the card into the Done number in under a second. Deleting asks nothing and offers Undo for five seconds instead.
 
 <figure class="screenshot">
-  <Image src={quick} alt="The quick add box on the Mac: a task title being typed, three category dots with Personal selected, and a Today or Backlog switch" widths={[720, 1300]} sizes="(min-width: 60rem) 46rem, 100vw" />
-  <figcaption>On the Mac, ⌥ Space opens quick add over whatever app is in front.</figcaption>
+  <Image src={ipad} alt="Nowboard on the iPad in the Aluminium theme: the board behind an open task showing its checklist steps and Markdown notes" widths={[720, 1300]} sizes="(min-width: 60rem) 46rem, 100vw" />
+  <figcaption>On the iPad in the Aluminium theme: a task open over the board with its checklist and Markdown notes.</figcaption>
 </figure>
 
 ## How it is built

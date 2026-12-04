@@ -30,11 +30,11 @@
 	}
 	redir @oldlang / 301
 
-	# Nowboard's site moved to its own domain. Old links (the App Store's
+	# Nowboard's site moved to its own domain, usenowboard.com. Old links (the App Store's
 	# privacy and support URLs among them) go to the same page there.
-	# /nowboard/privacy.html → nowboard.nestoririondo.com/privacy.html
+	# /nowboard/privacy.html → usenowboard.com/privacy.html
 	@nowboard path_regexp nowboard ^/nowboard(/.*)?$
-	redir @nowboard https://nowboard.nestoririondo.com{re.nowboard.1} 301
+	redir @nowboard https://usenowboard.com{re.nowboard.1} 301
 
 	# No trailing slashes: /writing/ → /writing
 	@slash {
