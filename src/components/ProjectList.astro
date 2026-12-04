@@ -6,7 +6,7 @@ interface Props {
   projects: CollectionEntry<"projects">[];
   /** Heading level of each title. */
   level?: 2 | 3;
-  /** Show the tech stack and screenshot (projects page) or just text (homepage). */
+  /** Show large full-width screenshots (projects page) instead of compact homepage thumbnails. */
   detailed?: boolean;
 }
 
@@ -18,22 +18,33 @@ const host = (url: string) => new URL(url).host.replace(/^www\./, "");
 <ul class="entries">
   {
     projects.map(({ id, data }) => {
-      const facts = [data.kind, ...(detailed ? data.stack : [])].join(" · ");
+      const facts = [data.kind, ...data.stack].join(" · ");
+      const hasThumb = !detailed && Boolean(data.cover);
       return (
-        <li class="entry">
-          <Heading class="entry-title">
-            <a href={`/projects/${id}`}>{data.title}</a>
-          </Heading>
-          <p class="entry-summary">{data.summary}</p>
-          <p class="meta">
-            {facts}
-            {data.url && (
-              <>
-                {" · "}
-                <a href={data.url}>{host(data.url)}</a>
-              </>
-            )}
-          </p>
+        <li class:list={["entry", { "has-thumb": hasThumb }]}>
+          <div class="entry-body">
+            <Heading class="entry-title">
+              <a href={`/projects/${id}`}>
+                {data.title}
+                <span class="entry-arrow" aria-hidden="true"> →</span>
+              </a>
+            </Heading>
+            <p class="entry-summary">{data.summary}</p>
+            <p class="meta">
+              {facts}
+              {data.url && (
+                <>
+                  {" · "}
+                  <a href={data.url}>{host(data.url)}</a>
+                </>
+              )}
+            </p>
+          </div>
+          {hasThumb && data.cover && (
+            <a class="project-thumb" href={`/projects/${id}`} tabindex="-1" aria-hidden="true">
+              <Image src={data.cover} alt="" widths={[280, 560]} sizes="140px" />
+            </a>
+          )}
           {detailed && data.cover && (
             <a class="project-cover" href={`/projects/${id}`} tabindex="-1" aria-hidden="true">
               <Image src={data.cover} alt="" widths={[576, 1152]} sizes="(min-width: 40rem) 36rem, 100vw" />
@@ -46,6 +57,56 @@ const host = (url: string) => new URL(url).host.replace(/^www\./, "");
 </ul>
 
 <style>
+  .entry.has-thumb {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 8.5rem;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .entry-arrow {
+    color: var(--color-text-muted);
+    display: inline-block;
+    transition:
+      transform var(--transition),
+      color var(--transition);
+  }
+
+  .entry-title a:hover .entry-arrow {
+    color: var(--color-accent);
+    transform: translateX(3px);
+  }
+
+  .project-thumb {
+    display: block;
+    margin-top: 0.25rem;
+  }
+
+  .project-thumb img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top left;
+    border: var(--rule-width) solid var(--color-rule);
+    border-radius: var(--radius);
+    transition: border-color var(--transition);
+  }
+
+  .project-thumb:hover img {
+    border-color: var(--color-text-muted);
+  }
+
+  @media (max-width: 34rem) {
+    .entry.has-thumb {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    .project-thumb img {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
   .project-cover {
     display: block;
     margin-top: var(--space-3);

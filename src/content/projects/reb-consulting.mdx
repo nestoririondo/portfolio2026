@@ -1,9 +1,9 @@
 ---
 title: "REB Consulting"
 summary: "A website in five languages for a Berlin real-estate agency, with listings that come live from their property software."
-order: 4
+order: 5
 kind: "Client work"
-stack: ["Next.js", "Propstack"]
+stack: ["Next.js", "5 languages", "Propstack"]
 cover: "../../assets/reb/desktop-home.webp"
 coverAlt: "Homepage of the REB Consulting website, with the headline “Real Estate in Berlin” over a photo of the Berlin skyline"
 url: "https://realestateinberlin.com"
@@ -12,4 +12,15 @@ url: "https://realestateinberlin.com"
 import { Image } from "astro:assets";
 import mobile from "../../assets/reb/mobile-home.webp";
 
-<mark>WIP</mark>
+REB Consulting is a Berlin real-estate agency serving international buyers and sellers. They needed a fast, custom website that worked cleanly in five languages without forcing their team to maintain property listings in two places.
+
+## How it is built
+
+The site is built with Next.js and connects directly to their existing Propstack property software. Whenever the agency adds, updates or archives a listing in Propstack, the change appears on the website automatically—no manual copy-pasting and no stale listings.
+
+Every page and listing route is localised across five languages, designed for clear mobile browsing as well as desktop search.
+
+<figure class="screenshot">
+  <Image src={mobile} alt="Mobile view of the REB Consulting homepage" widths={[420, 840]} sizes="(min-width: 40rem) 24rem, 100vw" />
+  <figcaption>Mobile homepage for REB Consulting.</figcaption>
+</figure>

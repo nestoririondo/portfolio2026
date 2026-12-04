@@ -7,7 +7,8 @@ import portrait from "../assets/portrait.webp";
 import { getPosts, getProjects } from "../content";
 import { PROFILES, SITE, person } from "../site";
 
-const posts = (await getPosts()).slice(0, 3);
+const allPosts = await getPosts();
+const posts = allPosts.slice(0, 3);
 const projects = await getProjects();
 const profiles = PROFILES.filter(({ href }) => href);
 const schema = {
@@ -30,14 +31,26 @@ const schema = {
       />
       <div>
         <h1 class="who-name">{SITE.name}</h1>
-        <p class="meta">Berlin</p>
+        <p class="meta">Engineering Lead &amp; Product Builder · Berlin</p>
       </div>
     </div>
     <p class="statement heading">
-      I’m Néstor. I lead a team building an industrial IoT platform in Berlin. I studied
-      philosophy, spent a decade translating for tech companies, and now write about building
-      software, leading people, and what AI changes about both.
+      I’m Néstor. I lead a team building an industrial IoT platform at Murrelektronik in Berlin,
+      and ship my own web and iOS apps on the side. Before software, I studied philosophy and spent
+      a decade translating for tech companies—which shapes how I think about clear systems, leading
+      people, and what AI changes about both.
     </p>
+    <ul class="intro-links ui" aria-label="Quick links">
+      <li><a href="/hire" class="intro-cta">Work with me →</a></li>
+      <li><a href={`mailto:${SITE.email}`}>Email</a></li>
+      {
+        profiles.map(({ label, href }) => (
+          <li>
+            <a href={href}>{label}</a>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <section class="section" aria-labelledby="built">
@@ -50,9 +63,11 @@ const schema = {
       <section class="section" aria-labelledby="writing">
         <h2 class="section-title label" id="writing">Writing</h2>
         <PostList posts={posts} />
-        <p class="more ui">
-          <a href="/writing">All writing</a>
-        </p>
+        {allPosts.length > posts.length && (
+          <p class="more ui">
+            <a href="/writing">All writing</a>
+          </p>
+        )}
       </section>
     )
   }
@@ -60,7 +75,7 @@ const schema = {
   <section class="section" aria-labelledby="contact">
     <h2 class="section-title label" id="contact">Contact</h2>
     <p class="contact-line">
-      For roles, advisory work or a freelance project, write to me.
+      For roles, <a href="/hire">advisory work or a freelance project</a>, write to me.
     </p>
     <p class="email heading"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
     {
@@ -105,6 +120,33 @@ const schema = {
     font-weight: calc(var(--heading-weight) - 100);
     line-height: var(--leading-display);
     letter-spacing: var(--tracking-display);
+  }
+
+  .intro-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  .intro-links a {
+    color: var(--color-text-muted);
+  }
+
+  .intro-links a:hover {
+    color: var(--color-text);
+  }
+
+  .intro-links .intro-cta {
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  .intro-links .intro-cta:hover {
+    color: var(--color-accent);
   }
 
   .contact-line,
